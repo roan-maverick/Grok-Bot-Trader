@@ -1,0 +1,57 @@
+# Grok Bot Trader configuration. `gbt init` writes a desk.yaml like this one.
+# Risk and portfolio limits are human-only settings: no Bot is allowed to change them.
+
+markets:
+  source: yahoo            # yahoo | binance | csv | synthetic
+  symbols: [SPY, QQQ, NVDA, BTC-USD, ETH-USD, SOL-USD]
+  interval: 1d             # bar size: 1d, 4h, 1h ...
+  start: "2016-01-01"      # history used for research
+  csv_path: null           # folder of SYMBOL.csv files when source is csv
+
+research:                  # Strategy Researcher (the overnight hunt)
+  provider: offline        # offline (no key) | xai | gemini | openai | anthropic | openrouter | ollama
+  model: null              # model id for LLM providers, e.g. your Grok model id with xai
+  generations: 3           # evolution rounds per night
+  strategies_per_agent: 6
+  keep_per_symbol: 3       # distinct candidates sent to the Validator per market
+  seed: null
+
+validator:                 # independent re-test, every candidate, fresh data
+  cost_multiplier: 1.5     # fees + slippage x1.5 (stress test runs at 2x that = 3x)
+  min_sharpe_oos: 0.5
+  min_stress_sharpe: 0.0
+  min_trades: 20
+  min_dsr: 0.90            # Deflated Sharpe Ratio: probability the edge is not luck
+  max_drift_z: -2.0        # reject if today's Sharpe is 2+ standard errors below research
+
+portfolio:
+  vol_target: 0.12         # 12% annual portfolio volatility
+  max_strategy_weight: 0.30
+  max_symbol_weight: 0.35
+  corr_cap: 0.70           # strategies more correlated than this are one bet
+  lookback_bars: 252
+  allow_short: false
+
+risk:                      # hard limits, enforced in code
+  max_gross: 1.0           # total exposure <= 1x equity
+  daily_loss_halt: 0.02    # down 2% today: reduce-only
+  max_drawdown: 0.15       # linear throttle; at 15% flatten + kill switch
+  max_data_age_hours: 72
+
+execution:
+  broker: paper            # paper (built-in) | alpaca_paper (needs ALPACA_API_KEY + ALPACA_SECRET_KEY)
+  starting_cash: 100000
+  fee_bps: 5
+  slippage_bps: 5
+  rebalance_band: 0.02     # ignore changes smaller than 2% of equity
+  min_order_usd: 25
+
+schedule:
+  timezone: America/New_York
+  scout_every_min: 60
+  trade_every_min: 15
+  validate_every_min: 360
+  research_at_utc: "02:00"
+  brief_at: ["07:30", "16:30"]
+
+home: .desk                # state, journal, reports and logs
