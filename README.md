@@ -13,7 +13,7 @@
 
 <p align="center">
   <b>A 7-agent AI trading desk that runs 24/7 on Grok Bot's own cloud computer.</b><br>
-  Give the link to your Grok Bot. It installs the desk, hires the team and briefs you twice a day.
+  Give the link to your Grok Bot. It installs the desk and hires the team and briefs you twice a day.
 </p>
 
 <br>
