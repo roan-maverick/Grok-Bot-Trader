@@ -37,7 +37,7 @@ Grok Bot then works through [`GROKBOT.md`](GROKBOT.md) on its own:
 | 5 | Creates 6 specialist Bots from [`bots/`](bots/) and sets their routines from [`routines/`](routines/ROUTINES.md) |
 | 6 | Sends you your first brief |
 
-After that you get a brief at 07:30 and 16:30 New York time. Reply `status` at any time, or `kill` to stop all trading.
+After that you get a brief at 07:30, 16:30 New York time. Reply `status` at any time, or `kill` to stop all trading.
 
 <br>
 
